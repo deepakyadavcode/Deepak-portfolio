@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deepak Yadav | Data Engineer</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        glass: 'rgba(17, 25, 40, 0.75)',
+                        glassBorder: 'rgba(255, 255, 255, 0.125)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Base Setup */
+        body { 
+            font-family: 'Inter', sans-serif; 
+            color: #e5e5e5;
+            overflow-x: hidden;
+            background-color: #050505;
+        }
+
+        /* Neon Banana Background with Parallax */
+        .neon-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            /* Using a high-quality Neon Banana / Neon aesthetic image */
+            background-image: url('https://images.unsplash.com/photo-1558470598-a5dda9640f6b?q=80&w=2071&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            z-index: -1;
+            filter: brightness(0.4) contrast(1.2); /* Darken it so text is readable */
+        }
+        
+        /* Overlay to ensure text readability */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7); /* Dark overlay */
+            z-index: -1;
+            backdrop-filter: blur(3px);
+        }
+
+        h1, h2, h3, .font-mono { font-family: 'JetBrains Mono', monospace; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #60a5fa; }
+
+        /* Typing cursor animation */
+        .cursor-blink {
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Glassmorphism Card Style */
+        .glass-card {
+            background: rgba(20, 20, 30, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+        }
+        
+        /* Neon Glow Text */
+        .text-glow {
+            text-shadow: 0 0 10px rgba(59, 130, 246, 0.7), 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+        
+        /* Floating Animation for Hero Element */
+        .float-anim {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body class="selection:bg-yellow-400/30 selection:text-yellow-200">
+
+    <!-- Background Layers -->
+    <div class="neon-bg"></div>
+    <div class="bg-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full bg-black/50 backdrop-blur-md border-b border-white/10 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center font-mono">
+                    <span class="text-xl font-bold text-yellow-400 text-glow">&lt;DY /&gt;</span>
+                </div>
+                <!-- UPDATED: Added 'nav-link' class to these links for the Javascript to find them -->
+                <div class="hidden md:flex space-x-8 font-mono text-sm">
+                    <a href="#home" class="nav-link text-gray-300 hover:text-yellow-400 transition">01. Home</a>
+                    <a href="#about" class="nav-link text-gray-300 hover:text-yellow-400 transition">02. About</a>
+                    <a href="#skills" class="nav-link text-gray-300 hover:text-yellow-400 transition">03. Skills</a>
+                    <a href="#projects" class="nav-link text-gray-300 hover:text-yellow-400 transition">04. Work</a>
+                    <a href="#contact" class="text-yellow-400 border border-yellow-400 px-4 py-1 rounded hover:bg-yellow-400/20 transition hover:shadow-[0_0_15px_rgba(250,204,21,0.5)]">Contact</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-black/90 border-b border-white/10 backdrop-blur-xl">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 font-mono text-sm">
+                <a href="#home" class="block px-3 py-2 text-gray-300 hover:text-yellow-400">01. Home</a>
+                <a href="#about" class="block px-3 py-2 text-gray-300 hover:text-yellow-400">02. About</a>
+                <a href="#skills" class="block px-3 py-2 text-gray-300 hover:text-yellow-400">03. Skills</a>
+                <a href="#projects" class="block px-3 py-2 text-gray-300 hover:text-yellow-400">04. Work</a>
+                <a href="#contact" class="block px-3 py-2 text-yellow-400">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-16 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right" data-aos-duration="1000">
+                    <p class="font-mono text-yellow-400 mb-4 tracking-widest">HI, MY NAME IS</p>
+                    <h1 class="text-5xl md:text-7xl font-bold text-white mb-4 tracking-tight drop-shadow-lg">
+                        Deepak Yadav.
+                    </h1>
+                    <h2 class="text-4xl md:text-6xl font-bold text-gray-400 mb-6 drop-shadow-md">
+                        I engineer data solutions.
+                    </h2>
+                    <p class="text-lg text-gray-300 mb-8 max-w-xl leading-relaxed">
+                        I'm a Data Engineer specializing in building scalable pipelines with <span class="text-yellow-400 font-bold">Python</span>, <span class="text-yellow-400 font-bold">SQL</span>, and <span class="text-yellow-400 font-bold">MongoDB</span>. I transform raw data into actionable insights.
+                    </p>
+                    <div class="flex flex-wrap gap-4 font-mono">
+                        <a href="#projects" class="bg-yellow-500 text-black font-bold px-8 py-4 rounded border border-yellow-500 hover:bg-yellow-400 transition shadow-[0_0_20px_rgba(234,179,8,0.4)]">
+                            Check my work
+                        </a>
+                        <a href="#contact" class="bg-transparent text-yellow-400 px-8 py-4 rounded border border-yellow-400 hover:bg-yellow-400/10 transition">
+                            Contact Me
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Code Snippet / 3D Element -->
+                <div class="hidden lg:block perspective-container" data-aos="zoom-in" data-aos-delay="200" data-aos-duration="1200">
+                    <div class="glass-card rounded-xl p-6 float-anim js-tilt" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.5">
+                        <!-- VS Code Header -->
+                        <div class="flex items-center justify-between mb-4 border-b border-white/10 pb-2">
+                            <div class="flex space-x-2">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            </div>
+                            <div class="text-xs text-gray-500 font-mono">data_engineer.py</div>
+                        </div>
+                        <!-- Code Content -->
+                        <div class="font-mono text-sm leading-relaxed text-gray-300">
+                            <p><span class="text-purple-400">class</span> <span class="text-yellow-300">DataEngineer</span>:</p>
+                            <p class="pl-4"><span class="text-purple-400">def</span> <span class="text-blue-400">__init__</span>(<span class="text-orange-300">self</span>):</p>
+                            <p class="pl-8"><span class="text-orange-300">self</span>.name = <span class="text-green-300">"Deepak Yadav"</span></p>
+                            <p class="pl-8"><span class="text-orange-300">self</span>.role = <span class="text-green-300">"Data Engineer"</span></p>
+                            <p class="pl-8"><span class="text-orange-300">self</span>.stack = [</p>
+                            <p class="pl-12"><span class="text-green-300">"Python"</span>, <span class="text-green-300">"SQL"</span>, <span class="text-green-300">"MongoDB"</span>,</p>
+                            <p class="pl-12"><span class="text-green-300">"ETL"</span>, <span class="text-green-300">"Data Warehousing"</span></p>
+                            <p class="pl-8">]</p>
+                            <br>
+                            <p class="pl-4"><span class="text-purple-400">def</span> <span class="text-blue-400">build_pipeline</span>(<span class="text-orange-300">self</span>):</p>
+                            <p class="pl-8"><span class="text-gray-500"># Transforming complex data</span></p>
+                            <p class="pl-8"><span class="text-purple-400">return</span> <span class="text-green-300">"Scalable & Optimized"</span></p>
+                            <br>
+                            <p class="text-gray-500"># Let's collaborate</p>
+                            <p><span class="text-blue-400">print</span>(developer.status)<span class="cursor-blink text-yellow-400">|</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row gap-16 items-center">
+                <div class="md:w-3/5" data-aos="fade-up">
+                    <h2 class="text-3xl font-bold text-white mb-8 flex items-center">
+                        <span class="text-yellow-400 font-mono text-xl mr-2">01.</span> About Me
+                        <span class="ml-4 h-px bg-white/20 flex-grow max-w-xs"></span>
+                    </h2>
+                    <div class="glass-card p-8 rounded-xl text-gray-300 space-y-4 text-lg border-l-4 border-yellow-400">
+                        <p>
+                            Hello! I'm Deepak, a results-driven Data Engineer passionate about designing, building, and optimizing data systems.
+                        </p>
+                        <p>
+                            My journey in tech involves working with <span class="text-yellow-400">ETL pipelines</span> and building <span class="text-yellow-400">AI Chatbots</span>. I ensure data accuracy, scalability, and efficiency in data-driven environments.
+                        </p>
+                        <p>
+                            Here are a few technologies I've been working with recently:
+                        </p>
+                        <ul class="grid grid-cols-2 gap-2 mt-4 font-mono text-sm">
+                            <li class="flex items-center"><i class="fas fa-caret-right text-yellow-400 mr-2"></i> Python</li>
+                            <li class="flex items-center"><i class="fas fa-caret-right text-yellow-400 mr-2"></i> SQL (MySQL)</li>
+                            <li class="flex items-center"><i class="fas fa-caret-right text-yellow-400 mr-2"></i> MongoDB</li>
+                            <li class="flex items-center"><i class="fas fa-caret-right text-yellow-400 mr-2"></i> Pandas / NumPy</li>
+                            <li class="flex items-center"><i class="fas fa-caret-right text-yellow-400 mr-2"></i> React.js</li>
+                            <li class="flex items-center"><i class="fas fa-caret-right text-yellow-400 mr-2"></i> Node.js</li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Profile Image -->
+                <div class="md:w-2/5 flex justify-center" data-aos="flip-left" data-aos-duration="1500">
+                    <div class="relative group js-tilt" data-tilt>
+                        <div class="absolute inset-0 border-2 border-yellow-400 rounded-lg translate-x-4 translate-y-4 transition-transform group-hover:translate-x-2 group-hover:translate-y-2"></div>
+                        <div class="relative bg-gray-900 rounded-lg overflow-hidden w-64 h-64 grayscale group-hover:grayscale-0 transition duration-300 shadow-2xl">
+                             <!-- UPDATED: Image with error handling -->
+                             <!-- If image.png is not found, it shows a placeholder with your initials -->
+                             <img 
+                                src="image.png" 
+                                alt="Deepak Yadav" 
+                                class="w-full h-full object-cover"
+                                onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Deepak+Yadav&background=EAB308&color=000&size=512&bold=true';"
+                             >
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-white mb-12 flex items-center" data-aos="fade-right">
+                <span class="text-yellow-400 font-mono text-xl mr-2">02.</span> Technical Skills
+                <span class="ml-4 h-px bg-white/20 flex-grow max-w-xs"></span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Skill Category 1 -->
+                <div class="glass-card p-6 rounded-xl js-tilt" data-tilt data-aos="fade-up" data-aos-delay="0">
+                    <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center text-blue-400 mb-4 text-2xl">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <h3 class="font-mono text-blue-400 mb-4 text-sm">// Languages</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-500/10 border border-blue-500/20 text-blue-200 rounded text-xs font-mono">Python</span>
+                        <span class="px-3 py-1 bg-blue-500/10 border border-blue-500/20 text-blue-200 rounded text-xs font-mono">SQL</span>
+                        <span class="px-3 py-1 bg-blue-500/10 border border-blue-500/20 text-blue-200 rounded text-xs font-mono">JavaScript</span>
+                    </div>
+                </div>
+
+                <!-- Skill Category 2 -->
+                <div class="glass-card p-6 rounded-xl js-tilt" data-tilt data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center text-green-400 mb-4 text-2xl">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="font-mono text-green-400 mb-4 text-sm">// Data & ETL</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-green-500/10 border border-green-500/20 text-green-200 rounded text-xs font-mono">MySQL</span>
+                        <span class="px-3 py-1 bg-green-500/10 border border-green-500/20 text-green-200 rounded text-xs font-mono">MongoDB</span>
+                        <span class="px-3 py-1 bg-green-500/10 border border-green-500/20 text-green-200 rounded text-xs font-mono">ETL</span>
+                    </div>
+                </div>
+
+                <!-- Skill Category 3 -->
+                <div class="glass-card p-6 rounded-xl js-tilt" data-tilt data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-12 h-12 bg-yellow-500/20 rounded-lg flex items-center justify-center text-yellow-400 mb-4 text-2xl">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3 class="font-mono text-yellow-400 mb-4 text-sm">// Frameworks</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-yellow-500/10 border border-yellow-500/20 text-yellow-200 rounded text-xs font-mono">Pandas</span>
+                        <span class="px-3 py-1 bg-yellow-500/10 border border-yellow-500/20 text-yellow-200 rounded text-xs font-mono">React.js</span>
+                        <span class="px-3 py-1 bg-yellow-500/10 border border-yellow-500/20 text-yellow-200 rounded text-xs font-mono">Node.js</span>
+                    </div>
+                </div>
+
+                <!-- Skill Category 4 -->
+                <div class="glass-card p-6 rounded-xl js-tilt" data-tilt data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-12 h-12 bg-pink-500/20 rounded-lg flex items-center justify-center text-pink-400 mb-4 text-2xl">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="font-mono text-pink-400 mb-4 text-sm">// Tools</h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-pink-500/10 border border-pink-500/20 text-pink-200 rounded text-xs font-mono">Git</span>
+                        <span class="px-3 py-1 bg-pink-500/10 border border-pink-500/20 text-pink-200 rounded text-xs font-mono">VS Code</span>
+                        <span class="px-3 py-1 bg-pink-500/10 border border-pink-500/20 text-pink-200 rounded text-xs font-mono">Tableau</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section (Timeline) -->
+    <section id="experience" class="py-24 relative z-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-white mb-12 flex items-center" data-aos="fade-right">
+                <span class="text-yellow-400 font-mono text-xl mr-2">03.</span> Experience
+                <span class="ml-4 h-px bg-white/20 flex-grow max-w-xs"></span>
+            </h2>
+
+            <div class="space-y-12 border-l-2 border-white/10 ml-4 pl-8 relative">
+                
+                <!-- Role 1 -->
+                <div class="relative" data-aos="fade-left">
+                    <span class="absolute -left-[41px] top-1 h-5 w-5 rounded-full border-4 border-black bg-yellow-500 shadow-[0_0_10px_rgba(234,179,8,0.8)]"></span>
+                    <div class="glass-card p-6 rounded-lg hover:border-yellow-400/50 transition duration-300">
+                        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-2">
+                            <h3 class="text-xl font-bold text-white">Project Manager</h3>
+                            <span class="font-mono text-sm text-yellow-400">2022 - Present</span>
+                        </div>
+                        <h4 class="text-blue-400 font-mono text-sm mb-4">M/S Ankit Boring Company</h4>
+                        <p class="text-gray-400">
+                            Overseeing construction project lifecycles. Honed leadership and analytical skills, managing resources and timelines effectively.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Role 2 -->
+                <div class="relative" data-aos="fade-left" data-aos-delay="100">
+                    <span class="absolute -left-[41px] top-1 h-5 w-5 rounded-full border-4 border-black bg-gray-600"></span>
+                    <div class="glass-card p-6 rounded-lg hover:border-blue-400/50 transition duration-300">
+                        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between mb-2">
+                            <h3 class="text-xl font-bold text-white">Developer</h3>
+                            <span class="font-mono text-sm text-gray-500">Mar 2020 - Sep 2021</span>
+                        </div>
+                        <h4 class="text-blue-400 font-mono text-sm mb-4">Pentabule Technology</h4>
+                        <p class="text-gray-400">
+                            Developed web scrapers, personal finance trackers, and optimized SQL databases. Worked on backend logic and problem-solving.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-24 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-white mb-12 flex items-center" data-aos="fade-right">
+                <span class="text-yellow-400 font-mono text-xl mr-2">04.</span> Featured Projects
+                <span class="ml-4 h-px bg-white/20 flex-grow max-w-xs"></span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Project 1 -->
+                <div class="glass-card rounded-xl overflow-hidden group hover:-translate-y-2 transition-transform duration-300 js-tilt" data-tilt data-tilt-max="5" data-aos="zoom-in-up">
+                    <div class="h-48 bg-gradient-to-r from-blue-900 to-slate-900 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition duration-500"></div>
+                        <!-- Decorative Code Background -->
+                        <div class="opacity-20 p-4 font-mono text-xs text-blue-300">
+                            import pandas as pd<br>
+                            data = pd.read_csv('sales.csv')<br>
+                            plt.plot(data['revenue'])
+                        </div>
+                        <div class="absolute bottom-4 left-6">
+                            <i class="fas fa-chart-line text-4xl text-blue-400 drop-shadow-md"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-white group-hover:text-blue-400 transition">Sales Data Dashboard</h3>
+                            <a href="https://github.com/deepakyadavcode/Data-visualization-Dashboad" class="text-gray-400 hover:text-white"><i class="fab fa-github text-xl"></i></a>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Analyzes monthly sales data to visualize trends, revenue, and product performance using Python and Matplotlib.
+                        </p>
+                        <div class="flex flex-wrap gap-3 font-mono text-xs text-blue-300">
+                            <span>Python</span>
+                            <span>Pandas</span>
+                            <span>Matplotlib</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="glass-card rounded-xl overflow-hidden group hover:-translate-y-2 transition-transform duration-300 js-tilt" data-tilt data-tilt-max="5" data-aos="zoom-in-up" data-aos-delay="100">
+                    <div class="h-48 bg-gradient-to-r from-green-900 to-slate-900 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-black/30 group-hover:bg-transparent transition duration-500"></div>
+                         <!-- Decorative Code Background -->
+                         <div class="opacity-20 p-4 font-mono text-xs text-green-300">
+                            import openai<br>
+                            response = openai.Completion.create(<br>
+                            engine="davinci", prompt=user_input)
+                        </div>
+                        <div class="absolute bottom-4 left-6">
+                            <i class="fas fa-robot text-4xl text-green-400 drop-shadow-md"></i>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-xl font-bold text-white group-hover:text-green-400 transition">AI Chatbot</h3>
+                            <a href="https://github.com/deepakyadavcode/Task-Automation" class="text-gray-400 hover:text-white"><i class="fab fa-github text-xl"></i></a>
+                        </div>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">
+                            Intelligent conversational assistant using NLTK and OpenAI API. Simulates human-like conversations and automates support.
+                        </p>
+                        <div class="flex flex-wrap gap-3 font-mono text-xs text-green-300">
+                            <span>Python</span>
+                            <span>NLTK</span>
+                            <span>OpenAI API</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 relative z-10 text-center">
+        <div class="max-w-2xl mx-auto px-4" data-aos="zoom-in">
+            <p class="text-yellow-400 font-mono mb-4 text-glow">05. What's Next?</p>
+            <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Get In Touch</h2>
+            <p class="text-gray-400 text-lg mb-12">
+                I'm currently open to new Data Engineering opportunities. My inbox is always open!
+            </p>
+            
+            <a href="mailto:erdeepak.yadav.code@gmail.com" class="inline-block border border-yellow-400 text-yellow-400 px-10 py-4 rounded font-mono hover:bg-yellow-400/20 transition duration-300 shadow-[0_0_15px_rgba(234,179,8,0.3)]">
+                Say Hello
+            </a>
+
+            <div class="mt-16 flex justify-center space-x-8 text-2xl text-gray-400">
+                <a href="https://in.linkedin.com/in/deepak-yadav-260108307" target="_blank" title="LinkedIn Profile" class="hover:text-yellow-400 transition transform hover:-translate-y-1"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/deepakyadavcode" target="_blank" title="GitHub Profile" class="hover:text-yellow-400 transition transform hover:-translate-y-1"><i class="fab fa-github"></i></a>
+                <a href="mailto:erdeepak.yadav.code@gmail.com" title="Email Me" class="hover:text-yellow-400 transition transform hover:-translate-y-1"><i class="fas fa-envelope"></i></a>
+            </div>
+            
+            <footer class="mt-12 text-gray-600 font-mono text-xs">
+                <p>Designed & Built by Deepak Yadav</p>
+            </footer>
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.0/vanilla-tilt.min.js"></script>
+    <script>
+        // Initialize Animate On Scroll
+        AOS.init({
+            once: true, // Animation happens only once
+            offset: 100, // Offset (in px) from the original trigger point
+            duration: 800, // Duration of animation
+            easing: 'ease-out-cubic',
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // NEW: Scroll Spy / Active Link Highlighting Logic
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                // Offset of 200px helps trigger the highlight slightly before the section hits the very top
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                // Reset all links to gray
+                link.classList.remove('text-yellow-400');
+                link.classList.add('text-gray-300');
+                
+                // Highlight the current link
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.remove('text-gray-300');
+                    link.classList.add('text-yellow-400');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
